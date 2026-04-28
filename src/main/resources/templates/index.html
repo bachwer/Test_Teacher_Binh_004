@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Spacecraft Management</title>
+</head>
+<body>
+
+<h1>Danh sách tàu vũ trụ</h1>
+
+<a href="/create">+ Thêm mới</a>
+
+<form method="get" action="/">
+    <input type="text" name="keyword" th:value="${keyword}">
+    <button>Tìm</button>
+</form>
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Tên</th>
+        <th>Hãng SX</th>
+        <th>Ngày phóng</th>
+        <th>Action</th>
+    </tr>
+
+    <tr th:if="${data.content.size()==0}">
+        <td colspan="5">Hiện chưa có cuốn sách nào trong cửa hàng</td>
+    </tr>
+
+    <tr th:each="s : ${data.content}">
+        <td th:text="${s.id}"></td>
+        <td th:text="${s.name}"></td>
+        <td th:text="${s.manufacturer}"></td>
+        <td th:text="${#temporals.format(s.date,'dd/MM/yyyy')}"></td>
+        <td>
+            <a th:href="@{/edit/{id}(id=${s.id})}">Edit</a>
+            <a th:href="@{/delete/{id}(id=${s.id})}"
+               onclick="return confirm('Bạn chắc chắn muốn xóa?')">
+                Delete
+            </a>
+        </td>
+    </tr>
+</table>
+
+<div>
+
+    <a th:if="${data.hasPrevious()}"
+       th:href="@{/(page=${data.number - 1}, keyword=${keyword})}">
+        Previous
+    </a>
+
+    <span th:each="i : ${#numbers.sequence(0, data.totalPages - 1)}">
+        <a th:href="@{/(page=${i}, keyword=${keyword})}"
+           th:text="${i + 1}">
+        </a>
+    </span>
+
+    <a th:if="${data.hasNext()}"
+       th:href="@{/(page=${data.number + 1}, keyword=${keyword})}">
+        Next
+    </a>
+
+</div>
+
+</body>
+</html>
